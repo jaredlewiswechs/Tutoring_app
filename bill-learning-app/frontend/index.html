@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BILL — Behavior-Informed Learning Layer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Onboarding Screen -->
+    <div id="onboarding-screen" class="screen active">
+        <div class="onboarding-container">
+            <div class="logo">
+                <h1>BILL</h1>
+                <p class="subtitle">Behavior-Informed Learning Layer</p>
+                <p class="tagline">Your personal math &amp; CS tutor that adapts to you</p>
+            </div>
+
+            <!-- Step 1: Name -->
+            <div id="step-name" class="onboard-step active">
+                <h2>What's your name?</h2>
+                <input type="text" id="student-name" placeholder="Enter your name" autocomplete="off" maxlength="30">
+                <button id="btn-name-next" class="btn-primary" disabled>Next</button>
+            </div>
+
+            <!-- Step 2: Interests -->
+            <div id="step-interests" class="onboard-step">
+                <h2>Pick your interests</h2>
+                <p class="step-hint">Select at least one — I'll use these to personalize your lessons!</p>
+                <div id="interest-grid" class="interest-grid">
+                    <button class="interest-btn" data-interest="basketball">Basketball</button>
+                    <button class="interest-btn" data-interest="football">Football</button>
+                    <button class="interest-btn" data-interest="soccer">Soccer</button>
+                    <button class="interest-btn" data-interest="baseball">Baseball</button>
+                    <button class="interest-btn" data-interest="video games">Video Games</button>
+                    <button class="interest-btn" data-interest="anime">Anime</button>
+                    <button class="interest-btn" data-interest="music">Music</button>
+                    <button class="interest-btn" data-interest="movies">Movies</button>
+                    <button class="interest-btn" data-interest="cooking">Cooking</button>
+                    <button class="interest-btn" data-interest="art">Art</button>
+                    <button class="interest-btn" data-interest="cars">Cars</button>
+                    <button class="interest-btn" data-interest="space">Space</button>
+                    <button class="interest-btn" data-interest="fashion">Fashion</button>
+                    <button class="interest-btn" data-interest="social media">Social Media</button>
+                    <button class="interest-btn" data-interest="animals">Animals</button>
+                    <button class="interest-btn" data-interest="fitness">Fitness</button>
+                </div>
+                <button id="btn-interests-next" class="btn-primary" disabled>Next</button>
+            </div>
+
+            <!-- Step 3: Subject -->
+            <div id="step-subject" class="onboard-step">
+                <h2>What do you want to learn?</h2>
+                <div class="subject-cards">
+                    <button class="subject-card" data-subject="math">
+                        <span class="subject-icon">+</span>
+                        <span class="subject-label">Math</span>
+                        <span class="subject-desc">Starting with Algebra</span>
+                    </button>
+                    <button class="subject-card" data-subject="cs">
+                        <span class="subject-icon">&lt;/&gt;</span>
+                        <span class="subject-label">Computer Science</span>
+                        <span class="subject-desc">Starting with Fundamentals</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div id="step-loading" class="onboard-step">
+                <div class="loading-spinner"></div>
+                <p>Setting up your personalized learning experience...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen">
+        <div class="app-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>BILL</h2>
+                    <span id="student-display-name" class="student-name"></span>
+                </div>
+
+                <!-- CMFK Gauge -->
+                <div id="cmfk-gauge" class="cmfk-gauge">
+                    <h3>Cognitive State</h3>
+                    <div class="gauge-row">
+                        <span class="gauge-label">Correctness</span>
+                        <div class="gauge-bar-container">
+                            <div id="gauge-c" class="gauge-bar gauge-correctness" style="width: 0%"></div>
+                        </div>
+                        <span id="gauge-c-val" class="gauge-value">—</span>
+                    </div>
+                    <div class="gauge-row">
+                        <span class="gauge-label">Misconception</span>
+                        <div class="gauge-bar-container">
+                            <div id="gauge-m" class="gauge-bar gauge-misconception" style="width: 0%"></div>
+                        </div>
+                        <span id="gauge-m-val" class="gauge-value">—</span>
+                    </div>
+                    <div class="gauge-row">
+                        <span class="gauge-label">Fog</span>
+                        <div class="gauge-bar-container">
+                            <div id="gauge-f" class="gauge-bar gauge-fog" style="width: 0%"></div>
+                        </div>
+                        <span id="gauge-f-val" class="gauge-value">—</span>
+                    </div>
+                    <div class="gauge-row">
+                        <span class="gauge-label">Confidence</span>
+                        <div class="gauge-bar-container">
+                            <div id="gauge-k" class="gauge-bar gauge-confidence" style="width: 0%"></div>
+                        </div>
+                        <span id="gauge-k-val" class="gauge-value">—</span>
+                    </div>
+                    <div id="strategy-label" class="strategy-label">Waiting for input...</div>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="progress-tracker">
+                    <h3>Progress</h3>
+                    <div id="progress-module" class="progress-module"></div>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div id="progress-text" class="progress-text">0 / 0 topics</div>
+                    <div id="topic-list" class="topic-list"></div>
+                </div>
+
+                <button id="btn-reset" class="btn-reset">Reset Progress</button>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <!-- Topic Header -->
+                <div class="topic-header">
+                    <span id="current-topic-label">Loading...</span>
+                </div>
+
+                <!-- Messages -->
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <!-- Input -->
+                <div class="chat-input-area">
+                    <textarea id="chat-input" placeholder="Type your answer or ask a question..." rows="1"></textarea>
+                    <button id="btn-send" class="btn-send" disabled>Send</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/components/cmfk-gauge.js"></script>
+    <script src="/static/components/progress-bar.js"></script>
+    <script src="/static/components/chat-message.js"></script>
+    <script src="/static/onboarding.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

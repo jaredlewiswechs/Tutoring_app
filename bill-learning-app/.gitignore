@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+data/students/*.json
+!data/students/.gitkeep

@@ -1,0 +1,164 @@
+{
+  "math": {
+    "algebra_1": {
+      "display_name": "Algebra Fundamentals",
+      "topics": [
+        {
+          "id": "variables",
+          "name": "What are variables?",
+          "description": "Using letters to represent unknown values",
+          "prerequisites": [],
+          "key_concepts": ["variable", "unknown", "placeholder", "value"],
+          "common_misconceptions": [
+            "A variable is always 'x'",
+            "Variables can only be numbers",
+            "The letter matters (x and y are different 'types')"
+          ]
+        },
+        {
+          "id": "expressions",
+          "name": "Writing expressions",
+          "description": "Combining numbers and variables with operations",
+          "prerequisites": ["variables"],
+          "key_concepts": ["expression", "term", "coefficient", "constant"],
+          "common_misconceptions": [
+            "2x means 2 and x, not 2 times x",
+            "You can combine 2x + 3y into 5xy"
+          ]
+        },
+        {
+          "id": "one_step_equations",
+          "name": "One-step equations",
+          "description": "Solving equations with a single operation",
+          "prerequisites": ["expressions"],
+          "key_concepts": ["equation", "solve", "inverse operation", "balance"],
+          "common_misconceptions": [
+            "Moving a number to the other side (instead of inverse operation)",
+            "The equals sign means 'the answer is' instead of balance"
+          ]
+        },
+        {
+          "id": "two_step_equations",
+          "name": "Two-step equations",
+          "description": "Solving equations requiring two operations",
+          "prerequisites": ["one_step_equations"],
+          "key_concepts": ["order of operations", "undo", "isolate variable"],
+          "common_misconceptions": [
+            "Doing operations in the wrong order",
+            "Forgetting to apply operation to both sides"
+          ]
+        },
+        {
+          "id": "linear_word_problems",
+          "name": "Word problems with equations",
+          "description": "Translating real scenarios into equations",
+          "prerequisites": ["two_step_equations"],
+          "key_concepts": ["translate", "model", "define variable"],
+          "common_misconceptions": [
+            "Not knowing which quantity to make the variable",
+            "Confusing 'more than' with multiplication"
+          ]
+        },
+        {
+          "id": "slope_intro",
+          "name": "What is slope?",
+          "description": "Understanding rate of change",
+          "prerequisites": ["linear_word_problems"],
+          "key_concepts": ["slope", "rise over run", "rate", "steepness"],
+          "common_misconceptions": [
+            "Slope is the same as the y-intercept",
+            "A negative slope means the line goes down to the left",
+            "Slope must be a whole number"
+          ]
+        },
+        {
+          "id": "graphing_lines",
+          "name": "Graphing linear equations",
+          "description": "Plotting y = mx + b",
+          "prerequisites": ["slope_intro"],
+          "key_concepts": ["y-intercept", "slope-intercept form", "plot", "coordinate"],
+          "common_misconceptions": [
+            "Mixing up x and y axes",
+            "Thinking the y-intercept is where the line crosses the x-axis"
+          ]
+        }
+      ]
+    }
+  },
+  "cs": {
+    "fundamentals": {
+      "display_name": "CS Fundamentals",
+      "topics": [
+        {
+          "id": "what_is_code",
+          "name": "What is code?",
+          "description": "Understanding that code is instructions for computers",
+          "prerequisites": [],
+          "key_concepts": ["instruction", "program", "execute", "syntax"],
+          "common_misconceptions": [
+            "Computers understand English",
+            "Code is only for making websites",
+            "You need to be good at math to code"
+          ]
+        },
+        {
+          "id": "variables_cs",
+          "name": "Variables in code",
+          "description": "Storing and updating values",
+          "prerequisites": ["what_is_code"],
+          "key_concepts": ["variable", "assignment", "value", "type"],
+          "common_misconceptions": [
+            "= means 'equals' (instead of assignment)",
+            "Variables are permanent once set"
+          ]
+        },
+        {
+          "id": "conditionals",
+          "name": "If/else decisions",
+          "description": "Making the program choose based on conditions",
+          "prerequisites": ["variables_cs"],
+          "key_concepts": ["condition", "boolean", "if", "else", "comparison"],
+          "common_misconceptions": [
+            "Both if and else run every time",
+            "== and = are the same thing"
+          ]
+        },
+        {
+          "id": "loops",
+          "name": "Loops",
+          "description": "Repeating code efficiently",
+          "prerequisites": ["conditionals"],
+          "key_concepts": ["for loop", "while loop", "iteration", "counter"],
+          "common_misconceptions": [
+            "A loop runs forever by default",
+            "The counter starts at 1 (instead of 0)",
+            "Off-by-one: 'range(5)' runs 5 times but the counter goes 0-4, not 1-5"
+          ]
+        },
+        {
+          "id": "functions",
+          "name": "Functions",
+          "description": "Reusable blocks of code",
+          "prerequisites": ["loops"],
+          "key_concepts": ["function", "parameter", "return", "call"],
+          "common_misconceptions": [
+            "Defining a function runs it",
+            "Parameters and arguments are created by the function",
+            "A function can only return numbers"
+          ]
+        },
+        {
+          "id": "lists",
+          "name": "Lists and arrays",
+          "description": "Storing multiple values together",
+          "prerequisites": ["functions"],
+          "key_concepts": ["list", "index", "append", "length", "iterate"],
+          "common_misconceptions": [
+            "Lists start at index 1",
+            "Removing an item doesn't shift other indices"
+          ]
+        }
+      ]
+    }
+  }
+}
