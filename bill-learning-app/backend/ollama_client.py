@@ -1,10 +1,12 @@
 """Wrapper for Gemma 4 via Ollama API."""
 
+from __future__ import annotations
+
 import json
 import httpx
 
 OLLAMA_BASE_URL = "http://localhost:11434"
-DEFAULT_MODEL = "gemma4:12b"
+DEFAULT_MODEL = "gemma4:latest"
 
 
 async def generate(prompt: str, system: str = "", model: str = DEFAULT_MODEL) -> str:

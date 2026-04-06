@@ -1,5 +1,7 @@
 """CMFK scoring — Call 1 to Gemma 4 on every student message."""
 
+from __future__ import annotations
+
 import json
 from backend.ollama_client import generate_json
 
@@ -21,15 +23,22 @@ You must return ONLY a JSON object with four scores, no other text:
 
 Scoring rules:
 - c (correctness): how right is their understanding? 1.0 = perfectly correct, 0.0 = completely wrong.
+  IMPORTANT: Be generous with correctness. If the student's answer captures the core idea even in informal/simple language, score c >= 0.6. A rough but directionally correct answer is NOT a low score. Only score c < 0.4 if the answer is fundamentally wrong or misses the point entirely.
 - m (misconception): are they holding a wrong mental model? 1.0 = strong misconception, 0.0 = no misconception.
+  Only score m >= 0.5 if the student explicitly states something factually incorrect. Incomplete answers are NOT misconceptions. Simplistic answers are NOT misconceptions.
 - f (fog): how confused/uncertain do they seem? 1.0 = very confused, 0.0 = crystal clear.
+  Only score f >= 0.5 if the student uses hedging language ("I think", "maybe", "I'm not sure", "umm"), asks vague questions, contradicts themselves, or seems lost. A SHORT or BRIEF answer is NOT fog — it may indicate confidence. Declarative short answers should get LOW fog.
 - k (confidence): how confident do they appear? 1.0 = very confident, 0.0 = very uncertain.
+  Short, direct, declarative answers indicate HIGH confidence. "Telling a computer to execute something" = high k. "I think maybe it's like..." = low k.
 - c and m are somewhat inversely related but NOT strict inverses. A student can be partially correct AND hold a misconception simultaneously.
-- f is high when the student uses hedging language ("I think", "maybe", "I'm not sure", "umm"), asks vague questions, or gives incomplete answers.
-- k is high when the student uses declarative statements, answers quickly, uses domain vocabulary correctly.
 - f and k are roughly inversely related but not strict inverses.
 - If the student asks a question rather than answering, score based on the quality/specificity of the question. A precise question (high k, low f) vs a vague one (low k, high f).
 - If the student's message is off-topic or social ("lol", "this is cool", "ok"), return { "c": -1, "m": 0, "f": 0, "k": 0 } to signal no scoring needed.
+
+Examples (for calibration):
+- Topic: "What is code?" / Student says: "Telling a computer to execute something" → { "c": 0.7, "m": 0.0, "f": 0.1, "k": 0.8 }
+- Topic: "Variables" / Student says: "I think it's like a box that holds stuff?" → { "c": 0.6, "m": 0.0, "f": 0.4, "k": 0.3 }
+- Topic: "Variables" / Student says: "It's where you save the game" → { "c": 0.2, "m": 0.6, "f": 0.1, "k": 0.7 }
 
 Return ONLY valid JSON. No explanation, no markdown, no extra text."""
 
